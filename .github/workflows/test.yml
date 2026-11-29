@@ -1,0 +1,25 @@
+name: Native build
+on: [push, pull_request]
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    env:
+      ALIEN_INSTALL_TYPE: share
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.40'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libegl-dev libgl-dev
+      - run: cpanm --installdeps .
+      - run: perl Makefile.PL INSTALL_BASE="$RUNNER_TEMP/sdl-perl"
+      - run: make
+      - run: make test
+      - run: make install
+      - name: Verify relocated installation
+        run: |
+          mv "$RUNNER_TEMP/sdl-perl" "$RUNNER_TEMP/sdl-relocated"
+          perl tools/test-installed.pl "$RUNNER_TEMP/sdl-relocated"

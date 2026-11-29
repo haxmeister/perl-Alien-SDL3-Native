@@ -1,0 +1,6 @@
+Revision history for Alien::SDL3::Native
+
+0.01 (unreleased)
+    - Discover system SDL3 using pkg-config or build official SDL 3.4.20.
+    - Provide static PIC libraries and native development headers.
+    - Test native C++ XS linking and headless initialization.
