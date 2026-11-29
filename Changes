@@ -1,6 +1,10 @@
 Revision history for Alien::SDL3::Native
 
-0.01 (unreleased)
-    - Discover system SDL3 using pkg-config or build official SDL 3.4.20.
+0.01  2026-11-29
+    - Initial release.
+    - Discover SDL >= 3.2 through pkg-config or build official SDL 3.4.20
+      using CMake and a verified SHA-256 source archive.
     - Provide static PIC libraries and native development headers.
-    - Test native C++ XS linking and headless initialization.
+    - Verify native C++ XS linking, SDL initialization, video driver
+      enumeration and OpenGL entry points without requiring a display.
+    - Linux source and independent pkg-config installation paths tested.
