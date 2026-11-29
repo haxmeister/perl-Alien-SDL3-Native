@@ -23,3 +23,16 @@ jobs:
         run: |
           mv "$RUNNER_TEMP/sdl-perl" "$RUNNER_TEMP/sdl-relocated"
           perl tools/test-installed.pl "$RUNNER_TEMP/sdl-relocated"
+      - name: Verify independent pkg-config discovery
+        run: |
+          share=$(PERL5LIB="$RUNNER_TEMP/sdl-relocated/lib/perl5" perl -MAlien::SDL3::Native -e 'print Alien::SDL3::Native->dist_dir')
+          native="$RUNNER_TEMP/native-sdl3"
+          mkdir -p "$native"
+          cp -a "$share/include" "$share/lib" "$native/"
+          make realclean
+          export ALIEN_INSTALL_TYPE=system
+          export PKG_CONFIG_PATH="$native/lib/pkgconfig"
+          perl Makefile.PL
+          make
+          perl -Mblib -MAlien::SDL3::Native -e 'die "not system discovery" unless Alien::SDL3::Native->install_type eq "system"; die "wrong native path" unless index(Alien::SDL3::Native->cflags, $ARGV[0]) >= 0' "$native"
+          make test

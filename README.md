@@ -26,6 +26,29 @@ packages for the desired graphical drivers. For example on Debian:
 Other SDL subsystems can require additional OS packages. No display
 server is needed to run the native smoke tests.
 
+## Testing system discovery
+
+Use an independent native prefix when testing the system installation
+path. Do not point PKG_CONFIG_PATH at this distribution's own installed
+share directory: Alien::Base can relocate those flags into the current
+build's empty blib share directory, and reinstalling in system mode
+can overwrite the metadata for the bundled installation.
+
+For example, after installing the bundled build (on Linux):
+
+    SDL3_PREFIX=$(perl -MAlien::SDL3::Native -e 'print Alien::SDL3::Native->dist_dir')
+    SDL3_TEST_PREFIX=$(mktemp -d)
+    cp -a "$SDL3_PREFIX/include" "$SDL3_PREFIX/lib" "$SDL3_TEST_PREFIX/"
+    make realclean
+    export PKG_CONFIG_PATH="$SDL3_TEST_PREFIX/lib/pkgconfig"
+    export ALIEN_INSTALL_TYPE=system
+    perl Makefile.PL
+    make
+    make test
+
+Do not run make install for this temporary system-mode test. Keep the
+native copy until testing is complete.
+
 ## Consumer interface
 
     use Alien::SDL3::Native;
