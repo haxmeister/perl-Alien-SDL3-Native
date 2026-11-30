@@ -1,5 +1,11 @@
 # Alien::SDL3::Native
 
+[![Native build](https://github.com/haxmeister/perl-Alien-SDL3-Native/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/haxmeister/perl-Alien-SDL3-Native/actions/workflows/test.yml)
+[![CPAN version](https://img.shields.io/cpan/v/Alien-SDL3-Native)](https://metacpan.org/dist/Alien-SDL3-Native)
+[![CPAN Testers](https://img.shields.io/badge/CPAN%20Testers-reports-blue)](https://matrix.cpantesters.org/?dist=Alien-SDL3-Native)
+[![Perl 5.16+](https://img.shields.io/badge/perl-5.16%2B-blue)](https://metacpan.org/dist/Alien-SDL3-Native)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Native SDL3 development libraries for Perl C and C++ extensions.
 Uses Alien::Build and Alien::Base, not Xmake or Xrepo.
 
@@ -8,6 +14,7 @@ official SDL 3.4.20 release and its published SHA-256 digest.
 
 ## Build
 
+    cpanm 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84'
     cpanm --installdeps .
     perl Makefile.PL
     make

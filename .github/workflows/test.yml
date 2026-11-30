@@ -29,11 +29,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libegl-dev libgl-dev
       - name: Bootstrap configure prerequisites
-        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84'
+        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84' Alien::cmake3
       - run: cpanm -v --installdeps .
       - run: perl Makefile.PL INSTALL_BASE="$RUNNER_TEMP/sdl-perl"
       - run: make
       - run: make test
+      - name: Check release archive
+        run: |
+          make dist
+          tar -tzf Alien-SDL3-Native-0.02.tar.gz | grep -F 'Alien-SDL3-Native-0.02/META.json'
       - run: make install
       - name: Verify relocated installation
         run: |
@@ -67,10 +71,10 @@ jobs:
       - name: Install build tools without desktop dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git perl cpanminus build-essential cmake pkg-config
+          apt-get install -y --no-install-recommends ca-certificates git perl cpanminus build-essential cmake pkg-config libssl-dev
       - uses: actions/checkout@v4
       - name: Bootstrap configure prerequisites
-        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84'
+        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84' Alien::cmake3
       - run: cpanm -v --installdeps .
       - name: Missing desktop dependencies give the original error
         run: |
