@@ -71,7 +71,7 @@ jobs:
       - name: Install build tools without desktop dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git perl cpanminus build-essential cmake pkg-config libssl-dev
+          apt-get install -y --no-install-recommends ca-certificates git perl cpanminus build-essential cmake pkg-config libssl-dev zlib1g-dev
       - uses: actions/checkout@v4
       - name: Bootstrap configure prerequisites
         run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84' Alien::cmake3
