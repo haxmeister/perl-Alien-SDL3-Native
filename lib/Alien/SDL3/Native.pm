@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use parent 'Alien::Base';
 
-our $VERSION = '0.01';
+our $VERSION = '0.02';
 
 1;
 
@@ -42,6 +42,12 @@ A compatible native compiler and build environment are necessary.
 Source builds require the platform development prerequisites for
 SDL video and input support. In particular, Linux graphical support
 requires the appropriate X11 and/or Wayland development libraries.
+Source builds automatically omit missing optional X11 extensions.
+Set C<ALIEN_SDL3_NATIVE_HEADLESS=1> to explicitly permit a build without
+a desktop video backend, or to test a deliberately headless system SDL.
+This option does not force headless mode or disable available drivers.
+Applications that create windows must still have a suitable video
+backend and graphics implementation. See the README for package examples.
 
 This distribution does not provide SDL_image, SDL_ttf, SDL_mixer,
 or an OpenGL implementation. It exposes SDL's native OpenGL
