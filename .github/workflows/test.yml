@@ -28,7 +28,9 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y cmake pkg-config libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libwayland-dev libxkbcommon-dev libegl-dev libgl-dev
-      - run: cpanm --installdeps .
+      - name: Bootstrap configure prerequisites
+        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84'
+      - run: cpanm -v --installdeps .
       - run: perl Makefile.PL INSTALL_BASE="$RUNNER_TEMP/sdl-perl"
       - run: make
       - run: make test
@@ -67,7 +69,9 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates git perl cpanminus build-essential cmake pkg-config
       - uses: actions/checkout@v4
-      - run: cpanm --installdeps .
+      - name: Bootstrap configure prerequisites
+        run: env -u ALIEN_INSTALL_TYPE cpanm -v 'ExtUtils::MakeMaker~7.12' 'Alien::Build::MM~2.84'
+      - run: cpanm -v --installdeps .
       - name: Missing desktop dependencies give the original error
         run: |
           perl Makefile.PL
