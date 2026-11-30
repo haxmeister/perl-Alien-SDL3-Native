@@ -23,8 +23,32 @@ packages for the desired graphical drivers. For example on Debian:
       libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
       libxss-dev libwayland-dev libxkbcommon-dev libegl-dev libgl-dev
 
-Other SDL subsystems can require additional OS packages. No display
-server is needed to run the native smoke tests.
+Only a suitable X11 or Wayland development stack is essential for a
+normal Unix desktop source build. Missing optional X11 extensions
+(such as XScreenSaver) are disabled automatically by SDL's native
+CMake checks. Other SDL subsystems and graphics APIs may require
+additional OS packages. No display server is needed for the smoke tests.
+
+For a minimal X11-oriented build on Debian/Ubuntu:
+
+    sudo apt install build-essential cmake pkg-config libx11-dev libxext-dev libgl-dev
+
+On Fedora:
+
+    sudo dnf install gcc gcc-c++ make cmake pkgconf-pkg-config libX11-devel libXext-devel mesa-libGL-devel
+
+If no desktop development stack is present, CMake stops with an
+actionable diagnostic before compilation. For a deliberately headless
+installation, explicitly opt in:
+
+    ALIEN_INSTALL_TYPE=share ALIEN_SDL3_NATIVE_HEADLESS=1 cpanm .
+
+This permits (but does not force) a non-desktop build. The same flag
+permits testing an intentionally headless system SDL. It does not
+install OS packages or change the capabilities of a system SDL.
+Do not use a headless-only SDL for applications that require windows.
+See https://wiki.libsdl.org/SDL3/README-linux#build-dependencies
+for the full upstream dependency list.
 
 ## Testing system discovery
 
