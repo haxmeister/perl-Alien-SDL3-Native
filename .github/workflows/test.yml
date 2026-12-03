@@ -37,7 +37,8 @@ jobs:
       - name: Check release archive
         run: |
           make dist
-          tar -tzf Alien-SDL3-Native-0.02.tar.gz | grep -F 'Alien-SDL3-Native-0.02/META.json'
+          version=$(perl -MExtUtils::MakeMaker -e 'print MM->parse_version("lib/Alien/SDL3/Native.pm")')
+          sh tools/check-dist.sh "Alien-SDL3-Native-$version.tar.gz"
       - run: make install
       - name: Verify relocated installation
         run: |
